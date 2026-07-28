@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now | Carnival Castle Private Theatres</title>
+    <meta name="description" content="Book your private theatre celebration at Carnival Castle, Hyderabad. Choose your branch, date, slot, and package.">
+    <link rel="icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ========== BOOKING PAGE STYLES ========== */
+        .booking-page {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 50%, #f3e8ff 100%);
+            padding-top: 80px;
+        }
+
+        .booking-hero {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            padding: 50px 20px;
+            text-align: center;
+            color: #fff;
+        }
+        .booking-hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .booking-hero p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .booking-container {
+            max-width: 900px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .booking-form-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 40px rgba(124, 58, 237, 0.15);
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #9ca3af;
+        }
+        .step-indicator.active {
+            color: #7c3aed;
+        }
+        .step-indicator.completed {
+            color: #16a34a;
+        }
+        .step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .step-indicator.active .step-num {
+            background: #7c3aed;
+            color: #fff;
+        }
+        .step-indicator.completed .step-num {
+            background: #16a34a;
+            color: #fff;
+        }
+        .step-divider {
+            width: 40px;
+            height: 2px;
+            background: #e5e7eb;
+            align-self: center;
+        }
+
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .form-step h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .form-step .step-desc {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: #1f2937;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Branch Selection */
+        .branch-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .branch-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .branch-option:hover {
+            border-color: #c4b5fd;
+            background: #faf5ff;
+        }
+        .branch-option.selected {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+        .branch-option i {
+            font-size: 28px;
+            color: #7c3aed;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .branch-option h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .branch-option p {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* Package Selection */
+        .package-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .package-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .package-option:hover {
+            border-color: #c4b5fd;
+        }
+        .package-option.selected {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+        .package-option .pkg-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7c3aed;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .package-option h4 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #7c3aed;
+            margin-bottom: 6px;
+        }
+        .package-option .pkg-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1f2937;
+        }
+        .package-option .pkg-price small {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6b7280;
+        }
+        .package-option .pkg-desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        /* Occasion Tags */
+        .occasion-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .occasion-tag {
+            padding: 8px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            transition: all 0.3s ease;
+        }
+        .occasion-tag:hover {
+            border-color: #c4b5fd;
+            background: #faf5ff;
+        }
+        .occasion-tag.selected {
+            border-color: #7c3aed;
+            background: #7c3aed;
+            color: #fff;
+        }
+
+        /* Add-ons */
+        .addon-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .addon-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .addon-item:hover {
+            border-color: #c4b5fd;
+        }
+        .addon-item.selected {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+        }
+        .addon-item input {
+            display: none;
+        }
+        .addon-check {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .addon-item.selected .addon-check {
+            background: #7c3aed;
+            border-color: #7c3aed;
+            color: #fff;
+        }
+        .addon-info h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .addon-info p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Summary */
+        .summary-card {
+            background: #f9fafb;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        .summary-row.total {
+            border-top: 2px solid #e5e7eb;
+            margin-top: 8px;
+            padding-top: 14px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #1f2937;
+        }
+        .summary-row .label {
+            color: #6b7280;
+        }
+
+        /* Form Buttons */
+        .form-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        .btn-back {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            background: #e5e7eb;
+        }
+        .btn-next {
+            background: #7c3aed;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        .btn-next:hover {
+            background: #6d28d9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: #fff;
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .success-message h2 {
+            color: #16a34a;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .success-message p {
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .branch-options, .package-options {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .addon-options {
+                grid-template-columns: 1fr;
+            }
+            .booking-form-card {
+                padding: 24px;
+            }
+            .booking-steps {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Carnival Castle Logo" class="logo-img">
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">HOME</a></li>
+                    <li><a href="index.html#about" class="nav-link">ABOUT US</a></li>
+                    <li><a href="index.html#services" class="nav-link">THEATRES</a></li>
+                    <li><a href="index.html#services" class="nav-link">CAKES</a></li>
+                    <li><a href="index.html#pricing" class="nav-link">GET QUOTE</a></li>
+                    <li><a href="index.html#gallery" class="nav-link">GALLERY</a></li>
+                </ul>
+            </nav>
+            <a href="booking.html" class="btn btn-book-now active">Book Now</a>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- ========== BOOKING PAGE ========== -->
+    <div class="booking-page">
+        <div class="booking-hero">
+            <h1>Book Your Celebration 🎉</h1>
+            <p>Choose your branch, pick a slot, and let us create the magic!</p>
+        </div>
+
+        <div class="booking-container">
+            <div class="booking-form-card">
+
+                <!-- Step Indicators -->
+                <div class="booking-steps" id="booking-steps">
+                    <div class="step-indicator active" data-step="1">
+                        <span class="step-num">1</span> <span>Branch & Date</span>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step-indicator" data-step="2">
+                        <span class="step-num">2</span> <span>Package</span>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step-indicator" data-step="3">
+                        <span class="step-num">3</span> <span>Details</span>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step-indicator" data-step="4">
+                        <span class="step-num">4</span> <span>Confirm</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Branch & Date -->
+                <div class="form-step active" id="step-1">
+                    <h2>Select Branch & Date</h2>
+                    <p class="step-desc">Choose your preferred Carnival Castle location and time.</p>
+
+                    <div class="form-group">
+                        <label>Select Branch <span class="required">*</span></label>
+                        <div class="branch-options">
+                            <div class="branch-option" data-branch="Gachibowli" onclick="selectBranch(this)">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h4>Gachibowli</h4>
+                                <p>Garden View Enclave, 4th Floor</p>
+                            </div>
+                            <div class="branch-option" data-branch="Kondapur" onclick="selectBranch(this)">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h4>Kondapur</h4>
+                                <p>Premium Theatres</p>
+                            </div>
+                            <div class="branch-option" data-branch="Miyapur" onclick="selectBranch(this)">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h4>Miyapur</h4>
+                                <p>Celebration Theatres</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date">Booking Date <span class="required">*</span></label>
+                            <input type="date" id="booking-date" class="form-input" min="">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-slot">Time Slot <span class="required">*</span></label>
+                            <select id="booking-slot" class="form-select">
+                                <option value="">Select a time slot</option>
+                                <option value="10:00 AM - 01:00 PM">10:00 AM - 01:00 PM</option>
+                                <option value="01:30 PM - 04:30 PM">01:30 PM - 04:30 PM</option>
+                                <option value="05:00 PM - 08:00 PM">05:00 PM - 08:00 PM</option>
+                                <option value="08:30 PM - 11:30 PM">08:30 PM - 11:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-count">Number of Guests <span class="required">*</span></label>
+                        <select id="guest-count" class="form-select">
+                            <option value="">Select guest count</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="8">8 Guests</option>
+                            <option value="10">10 Guests</option>
+                            <option value="12">12 Guests</option>
+                            <option value="15">15 Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="form-btns">
+                        <button class="btn-next" onclick="nextStep(2)">Continue <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Package & Occasion -->
+                <div class="form-step" id="step-2">
+                    <h2>Choose Package & Occasion</h2>
+                    <p class="step-desc">Select a celebration package and the occasion type.</p>
+
+                    <div class="form-group">
+                        <label>Select Package <span class="required">*</span></label>
+                        <div class="package-options">
+                            <div class="package-option" data-package="Standard" data-price="1399" onclick="selectPackage(this)">
+                                <h4>Standard</h4>
+                                <div class="pkg-price">₹1399 <small>/session</small></div>
+                                <p class="pkg-desc">Cake, lights & decor included</p>
+                            </div>
+                            <div class="package-option" data-package="Special" data-price="1599" onclick="selectPackage(this)">
+                                <div class="pkg-badge">Most Popular</div>
+                                <h4>Special</h4>
+                                <div class="pkg-price">₹1599 <small>/session</small></div>
+                                <p class="pkg-desc">Grand experience, royal vibes</p>
+                            </div>
+                            <div class="package-option" data-package="Premium" data-price="1899" onclick="selectPackage(this)">
+                                <h4>Premium</h4>
+                                <div class="pkg-price">₹1899 <small>/session</small></div>
+                                <p class="pkg-desc">More guests, more glam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Occasion <span class="required">*</span></label>
+                        <div class="occasion-options">
+                            <span class="occasion-tag" onclick="selectOccasion(this)">🎂 Birthday</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">💍 Anniversary</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">💘 Love Proposal</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">👰 Bride to Be</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">🤵 Groom To Be</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">🤰 Mom To Be</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">❤️ Valentine's Day</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">👋 Farewell</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">✈️ Bon Voyage</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">🎈 Kids Birthday</span>
+                            <span class="occasion-tag" onclick="selectOccasion(this)">🎉 Other</span>
+                        </div>
+                    </div>
+
+                    <div class="form-btns">
+                        <button class="btn-back" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-next" onclick="nextStep(3)">Continue <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Personal Details & Add-ons -->
+                <div class="form-step" id="step-3">
+                    <h2>Your Details & Add-ons</h2>
+                    <p class="step-desc">Tell us about the person being celebrated and any extras.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="person-name">Celebration Person's Name <span class="required">*</span></label>
+                            <input type="text" id="person-name" class="form-input" placeholder="e.g. Rahul">
+                        </div>
+                        <div class="form-group">
+                            <label for="your-name">Your Name <span class="required">*</span></label>
+                            <input type="text" id="your-name" class="form-input" placeholder="Your full name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="your-email">Email <span class="required">*</span></label>
+                            <input type="email" id="your-email" class="form-input" placeholder="you@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="your-phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="your-phone" class="form-input" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Add-ons (Optional)</label>
+                        <div class="addon-options">
+                            <div class="addon-item" onclick="toggleAddon(this)" data-addon="cake" data-price="500">
+                                <input type="checkbox">
+                                <div class="addon-check"><i class="fas fa-check" style="font-size:12px"></i></div>
+                                <div class="addon-info">
+                                    <h5>🎂 Custom Cake</h5>
+                                    <p>+ ₹500</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" onclick="toggleAddon(this)" data-addon="bouquet" data-price="400">
+                                <input type="checkbox">
+                                <div class="addon-check"><i class="fas fa-check" style="font-size:12px"></i></div>
+                                <div class="addon-info">
+                                    <h5>💐 Rose Bouquet</h5>
+                                    <p>+ ₹400</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" onclick="toggleAddon(this)" data-addon="photography" data-price="800">
+                                <input type="checkbox">
+                                <div class="addon-check"><i class="fas fa-check" style="font-size:12px"></i></div>
+                                <div class="addon-info">
+                                    <h5>📸 Photography</h5>
+                                    <p>+ ₹800</p>
+                                </div>
+                            </div>
+                            <div class="addon-item" onclick="toggleAddon(this)" data-addon="fog" data-price="200">
+                                <input type="checkbox">
+                                <div class="addon-check"><i class="fas fa-check" style="font-size:12px"></i></div>
+                                <div class="addon-info">
+                                    <h5>🌫️ Extra Fog Pot</h5>
+                                    <p>+ ₹200</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="special-requests">Special Requests</label>
+                        <textarea id="special-requests" class="form-textarea" placeholder="Any special decorations, song requests, surprise instructions..."></textarea>
+                    </div>
+
+                    <div class="form-btns">
+                        <button class="btn-back" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-next" onclick="nextStep(4)">Review Booking <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Review & Confirm -->
+                <div class="form-step" id="step-4">
+                    <h2>Review & Confirm</h2>
+                    <p class="step-desc">Please review your booking details before confirming.</p>
+
+                    <div class="summary-card" id="booking-summary">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="form-btns">
+                        <button class="btn-back" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button class="btn-next" onclick="confirmBooking()" style="background: #16a34a;">
+                            <i class="fas fa-check-circle"></i> Confirm & Pay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="success-message" id="success-message">
+                    <div class="success-icon"><i class="fas fa-check"></i></div>
+                    <h2>Booking Confirmed! 🎉</h2>
+                    <p>Your celebration is booked. We'll send confirmation details to your email and phone shortly.</p>
+                    <p style="font-size:13px; color:#9ca3af;">Booking ID: <strong id="booking-id">CC-2024-XXXXX</strong></p>
+                    <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                        <a href="index.html" class="btn btn-purple"><i class="fas fa-home"></i> Back to Home</a>
+                        <a href="https://wa.me/918374777834" class="btn btn-green"><i class="fab fa-whatsapp"></i> Chat with Us</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FLOATING SIDEBAR ========== -->
+    <div class="floating-sidebar">
+        <a href="tel:+918341428342" class="float-btn float-call" title="Call Us"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://wa.me/918374777834" class="float-btn float-whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        // ========== BOOKING FORM STATE ==========
+        const bookingData = {
+            branch: '', date: '', slot: '', guests: '',
+            package: '', packagePrice: 0, occasion: '',
+            personName: '', yourName: '', email: '', phone: '',
+            addOns: {}, specialRequests: '', totalAmount: 0
+        };
+
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('booking-date').min = today;
+
+        // ========== SELECTION HANDLERS ==========
+        function selectBranch(el) {
+            document.querySelectorAll('.branch-option').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            bookingData.branch = el.dataset.branch;
+        }
+
+        function selectPackage(el) {
+            document.querySelectorAll('.package-option').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            bookingData.package = el.dataset.package;
+            bookingData.packagePrice = parseInt(el.dataset.price);
+        }
+
+        function selectOccasion(el) {
+            document.querySelectorAll('.occasion-tag').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            bookingData.occasion = el.textContent.trim();
+        }
+
+        function toggleAddon(el) {
+            el.classList.toggle('selected');
+            const addon = el.dataset.addon;
+            const price = parseInt(el.dataset.price);
+            if (el.classList.contains('selected')) {
+                bookingData.addOns[addon] = price;
+            } else {
+                delete bookingData.addOns[addon];
+            }
+        }
+
+        // ========== STEP NAVIGATION ==========
+        function nextStep(step) {
+            // Validate current step
+            if (step === 2) {
+                if (!bookingData.branch) return alert('Please select a branch.');
+                bookingData.date = document.getElementById('booking-date').value;
+                bookingData.slot = document.getElementById('booking-slot').value;
+                bookingData.guests = document.getElementById('guest-count').value;
+                if (!bookingData.date) return alert('Please select a booking date.');
+                if (!bookingData.slot) return alert('Please select a time slot.');
+                if (!bookingData.guests) return alert('Please select number of guests.');
+            }
+            if (step === 3) {
+                if (!bookingData.package) return alert('Please select a package.');
+                if (!bookingData.occasion) return alert('Please select an occasion.');
+            }
+            if (step === 4) {
+                bookingData.personName = document.getElementById('person-name').value;
+                bookingData.yourName = document.getElementById('your-name').value;
+                bookingData.email = document.getElementById('your-email').value;
+                bookingData.phone = document.getElementById('your-phone').value;
+                bookingData.specialRequests = document.getElementById('special-requests').value;
+                if (!bookingData.personName) return alert('Please enter the celebration person\'s name.');
+                if (!bookingData.yourName) return alert('Please enter your name.');
+                if (!bookingData.email) return alert('Please enter your email.');
+                if (!bookingData.phone) return alert('Please enter your phone number.');
+                buildSummary();
+            }
+            showStep(step);
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+
+            document.querySelectorAll('.step-indicator').forEach(ind => {
+                const s = parseInt(ind.dataset.step);
+                ind.classList.remove('active', 'completed');
+                if (s === step) ind.classList.add('active');
+                if (s < step) ind.classList.add('completed');
+            });
+        }
+
+        // ========== BUILD SUMMARY ==========
+        function buildSummary() {
+            let addOnsTotal = Object.values(bookingData.addOns).reduce((a, b) => a + b, 0);
+            bookingData.totalAmount = bookingData.packagePrice + addOnsTotal;
+
+            let addOnsList = Object.keys(bookingData.addOns).map(k => {
+                const labels = { cake: '🎂 Custom Cake', bouquet: '💐 Rose Bouquet', photography: '📸 Photography', fog: '🌫️ Extra Fog Pot' };
+                return `<div class="summary-row"><span class="label">${labels[k]}</span><span>+ ₹${bookingData.addOns[k]}</span></div>`;
+            }).join('');
+
+            document.getElementById('booking-summary').innerHTML = `
+                <div class="summary-row"><span class="label">📍 Branch</span><span><strong>${bookingData.branch}</strong></span></div>
+                <div class="summary-row"><span class="label">📅 Date</span><span>${bookingData.date}</span></div>
+                <div class="summary-row"><span class="label">🕐 Slot</span><span>${bookingData.slot}</span></div>
+                <div class="summary-row"><span class="label">👥 Guests</span><span>${bookingData.guests}</span></div>
+                <div class="summary-row"><span class="label">🎁 Package</span><span><strong>${bookingData.package}</strong> — ₹${bookingData.packagePrice}</span></div>
+                <div class="summary-row"><span class="label">🎉 Occasion</span><span>${bookingData.occasion}</span></div>
+                <div class="summary-row"><span class="label">🧑 Celebrating</span><span>${bookingData.personName}</span></div>
+                <div class="summary-row"><span class="label">📞 Contact</span><span>${bookingData.yourName} (${bookingData.phone})</span></div>
+                ${addOnsList}
+                ${bookingData.specialRequests ? `<div class="summary-row"><span class="label">📝 Requests</span><span>${bookingData.specialRequests}</span></div>` : ''}
+                <div class="summary-row total"><span>Total Amount</span><span>₹${bookingData.totalAmount}/-</span></div>
+            `;
+        }
+
+        // ========== CONFIRM BOOKING ==========
+        async function confirmBooking() {
+            const btn = document.querySelector('#step-4 .btn-next');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        branch: bookingData.branch,
+                        bookingDate: bookingData.date,
+                        slot: bookingData.slot,
+                        occasion: bookingData.occasion,
+                        package: bookingData.package,
+                        guestCount: parseInt(bookingData.guests),
+                        personName: bookingData.personName,
+                        userEmail: bookingData.email,
+                        userPhone: bookingData.phone,
+                        addOns: bookingData.addOns,
+                        specialRequests: bookingData.specialRequests
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || data.errors?.[0]?.msg || 'Failed to book');
+                }
+
+                document.getElementById('booking-id').textContent = data.booking._id.substring(0, 10).toUpperCase();
+                
+                document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+                document.getElementById('booking-steps').style.display = 'none';
+                document.getElementById('success-message').classList.add('show');
+            } catch (err) {
+                alert('Error: ' + err.message);
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Pay';
+                btn.disabled = false;
+            }
+        }
+
+        // ========== HAMBURGER ==========
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('nav').classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
